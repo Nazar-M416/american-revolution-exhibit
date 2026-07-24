@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American Revolution: Comprehensive Historical Exhibition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-card: #151c2c;
+            --bg-card-hover: #1e283d;
+            --accent-gold: #e2b047;
+            --accent-gold-light: #fbe3a1;
+            --accent-red: #d94f4f;
+            --accent-blue: #3a7bd5;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: rgba(226, 176, 71, 0.25);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .view {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+
+        .view.active {
+            display: block;
+            opacity: 1;
+        }
+
+        header {
+            position: relative;
+            padding: 90px 20px 60px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(58, 123, 213, 0.18) 0%, transparent 70%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 18px;
+            background: rgba(226, 176, 71, 0.12);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: var(--accent-gold);
+        }
+
+        p.hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.3rem;
+            color: var(--accent-gold);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--accent-gold);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .bio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+
+        .bio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .bio-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 35px rgba(226, 176, 71, 0.18);
+            background: var(--bg-card-hover);
+        }
+
+        .portrait-frame {
+            width: 100%;
+            height: 270px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            margin-bottom: 20px;
+            background: #101522;
+        }
+
+        .portrait-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .bio-card:hover .portrait-frame img {
+            transform: scale(1.06);
+        }
+
+        .bio-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            color: var(--accent-gold);
+            margin-bottom: 4px;
+        }
+
+        .bio-card .subtitle {
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .bio-card .short-info {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .btn-read-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px 20px;
+            background: transparent;
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+
+        .btn-read-more:hover {
+            background: var(--accent-gold);
+            color: #0b0f19;
+            box-shadow: 0 0 15px rgba(226, 176, 71, 0.4);
+        }
+
+        .detail-page-container {
+            max-width: 900px;
+            margin: 40px auto 80px;
+            padding: 0 20px;
+        }
+
+        .top-navigation {
+            margin-bottom: 30px;
+        }
+
+        .btn-go-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            background: rgba(226, 176, 71, 0.1);
+            border: 1px solid var(--accent-gold);
+            color: var(--accent-gold);
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-go-back:hover {
+            background: var(--accent-gold);
+            color: #0b0f19;
+            transform: translateX(-5px);
+        }
+
+        .detail-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .detail-header {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 35px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 30px;
+        }
+
+        .detail-portrait {
+            width: 220px;
+            height: 270px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--accent-gold);
+            flex-shrink: 0;
+            background: #101522;
+        }
+
+        .detail-portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-title-area h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+        }
+
+        .detail-title-area .role {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .detail-quote {
+            background: rgba(226, 176, 71, 0.08);
+            border-left: 4px solid var(--accent-gold);
+            padding: 15px;
+            font-style: italic;
+            color: var(--accent-gold-light);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .detail-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin: 25px 0 15px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        .detail-bullet-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .detail-bullet-list li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 14px;
+            font-size: 1.02rem;
+            color: var(--text-main);
+        }
+
+        .detail-bullet-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .timeline-section {
+            background: rgba(15, 22, 36, 0.7);
+            padding: 80px 20px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), var(--accent-blue));
+            transform: translateX(-50%);
+        }
+
+        .timeline-event {
+            position: relative;
+            width: 50%;
+            padding: 20px 40px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-event.left { left: 0; text-align: right; }
+        .timeline-event.right { left: 50%; text-align: left; }
+
+        .timeline-event::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--bg-dark);
+            border: 4px solid var(--accent-gold);
+            border-radius: 50%;
+            top: 30px;
+            z-index: 1;
+        }
+
+        .timeline-event.left::after { right: -12px; }
+        .timeline-event.right::after { left: -12px; }
+
+        .timeline-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .timeline-img {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background: #101522;
+        }
+
+        .timeline-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .timeline-content {
+            padding: 20px;
+        }
+
+        .timeline-year {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(226, 176, 71, 0.15);
+            color: var(--accent-gold);
+            font-weight: 800;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .timeline-box h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .timeline-box p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-read-more {
+            margin-top: 16px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 820px) {
+            .detail-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .detail-portrait {
+                width: 100%;
+                height: 300px;
+            }
+            .timeline::before { left: 20px; }
+            .timeline-event { width: 100%; padding-left: 50px; padding-right: 0; }
+            .timeline-event.left, .timeline-event.right { left: 0; text-align: left; }
+            .timeline-event.left::after, .timeline-event.right::after { left: 8px; }
+            h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME VIEW -->
+    <div id="home-view" class="view active">
+        <header>
+            <div class="badge"><i class="fa-solid fa-scroll"></i> English Palooza Exhibition</div>
+            <h1>Founding Figures & <span>Revolutionary Era</span></h1>
+            <p class="hero-subtitle">Explore the complete collection of leaders, thinkers, and milestone figures from the presentation exhibition.</p>
+        </header>
+
+        <div class="container">
+            <h2 class="section-title">Founding Figures & Leaders</h2>
+            
+            <div class="bio-grid">
+                
+                <!-- George Washington -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Gilbert%20Stuart%20Williamstown%20Portrait%20of%20George%20Washington.jpg" alt="George Washington">
+                    </div>
+                    <h3>George Washington</h3>
+                    <div class="subtitle">1732–1799 • Military Leader & 1st President</div>
+                    <div class="short-info">
+                        Commander-in-Chief of the Continental Army who led the victory against British forces and established democratic presidency traditions.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('washington')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Alexander Hamilton -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Alexander%20Hamilton%20portrait%20by%20John%20Trumbull%201806.jpg" alt="Alexander Hamilton">
+                    </div>
+                    <h3>Alexander Hamilton</h3>
+                    <div class="subtitle">Financial Thinker & Political Leader</div>
+                    <div class="short-info">
+                        Key leader who helped create plans for government finances, economic development, and built the financial foundation of the new country.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('hamilton')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- John Adams -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Gilbert%20Stuart,%20John%20Adams,%20c.%201800-1815,%20NGA%2042933.jpg" alt="John Adams">
+                    </div>
+                    <h3>John Adams</h3>
+                    <div class="subtitle">Advocate for Independence & Statesman</div>
+                    <div class="short-info">
+                        Strongly believed colonies should become independent from Britain and helped create the idea of independence through debate and leadership.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('john_adams')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- James Madison -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/James%20Madison.jpg" alt="James Madison">
+                    </div>
+                    <h3>James Madison</h3>
+                    <div class="subtitle">Constitutional Thinker • Father of the Constitution</div>
+                    <div class="short-info">
+                        Studied political systems, helped design the U.S. Constitution and the rules for how the country would be governed.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('james_madison')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Benjamin Franklin -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Benjamin%20Franklin%20by%20Joseph%20Duplessis%201778.jpg" alt="Benjamin Franklin">
+                    </div>
+                    <h3>Benjamin Franklin</h3>
+                    <div class="subtitle">1706–1790 • Diplomat, Inventor & Writer</div>
+                    <div class="short-info">
+                        Master diplomat who secured essential French support, experimented with electricity, and established early public institutions.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('franklin')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Martha Washington -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Martha%20washington.jpg" alt="Martha Washington">
+                    </div>
+                    <h3>Martha Washington</h3>
+                    <div class="subtitle">First Lady • Leadership Through Service</div>
+                    <div class="short-info">
+                        Supported soldiers during difficult winter camps, managed Mount Vernon, and created a public role for women during the early United States.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('martha_washington')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Mercy Otis Warren -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Mercy%20Otis%20Warren.jpg" alt="Mercy Otis Warren">
+                    </div>
+                    <h3>Mercy Otis Warren</h3>
+                    <div class="subtitle">1728–1814 • Historian & Playwright</div>
+                    <div class="short-info">
+                        Influential political writer and satirist who used her pen to shape public opinion and support the American Revolution.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('warren')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Phillis Wheatley -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Phillis%20Wheatley%20frontispiece.jpg" alt="Phillis Wheatley">
+                    </div>
+                    <h3>Phillis Wheatley</h3>
+                    <div class="subtitle">c. 1753–1784 • Revolutionary Poet</div>
+                    <div class="short-info">
+                        First African American and third American woman to publish a book of poetry, using her voice to champion freedom.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('wheatley')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Abigail Adams -->
+                <div class="bio-card">
+                    <div class="portrait-frame">
+                        <img src="https://en.wikipedia.org/wiki/Special:FilePath/Abigail%20Adams%20by%20Gilbert%20Stuart.jpg" alt="Abigail Adams">
+                    </div>
+                    <h3>Abigail Adams</h3>
+                    <div class="subtitle">1744–1818 • Writer & Advisor</div>
+                    <div class="short-info">
+                        Influential writer and vital advisor during the Revolution who famously advocated for women's rights.
+                    </div>
+                    <button class="btn-read-more" onclick="openDetail('abigail')">
+                        Read More <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TIMELINE SECTION -->
+        <div class="timeline-section">
+            <h2 class="section-title">Timeline of the Revolution</h2>
+            <p style="text-align: center; color: var(--text-muted); max-width: 600px; margin: -30px auto 50px;">
+                From the French and Indian War to the explosive outbreak of hostilities at Lexington and Concord.
+            </p>
+
+            <div class="timeline">
+
+                <!-- 1. French & Indian War -->
+                <div class="timeline-event left">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/The%20Death%20of%20General%20Wolfe%20B.West,1770.jpg" alt="French and Indian War">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1754 – 1763</span>
+                            <h4>French & Indian War</h4>
+                            <p>Britain and France fought for dominance over North American territory. Although victorious, Britain accumulated massive war debts and concluded that the American colonies should share the financial burden through taxes.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('french_war')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Stamp Act -->
+                <div class="timeline-event right">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/1765%20BostoniansReadingStampAct.png" alt="The Stamp Act">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1765</span>
+                            <h4>The Stamp Act</h4>
+                            <p>Parliament required colonists to buy official stamps for printed goods, newspapers, and legal documents. Enraged colonists resisted, raising the rallying cry: <strong>"No Taxation Without Representation!"</strong></p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('stamp_act')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Boston Massacre -->
+                <div class="timeline-event left">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/Boston%20Massacre%20high-res.jpg" alt="Boston Massacre">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1770</span>
+                            <h4>Boston Massacre</h4>
+                            <p>Tensions boiled over in Boston when a crowd confronted British soldiers. Troops fired into the crowd, leaving five dead. The event shocked colonists and escalated resentment toward military occupation.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('boston_massacre')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Boston Tea Party -->
+                <div class="timeline-event right">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/Boston%20Tea%20Party%20w.jpg" alt="Boston Tea Party">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1773</span>
+                            <h4>Boston Tea Party</h4>
+                            <p>Protesting tax monopolies, members of the Sons of Liberty disguised themselves and boarded East India Company ships, dumping 342 chests of tea into Boston Harbor as a direct bold action.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('boston_tea')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Intolerable Acts -->
+                <div class="timeline-event left">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/The%20able%20doctor,%20or,%20America%20swallowing%20the%20bitter%20draught%20LCCN97514782.jpg" alt="Intolerable Acts">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1774</span>
+                            <h4>The Intolerable Acts</h4>
+                            <p>To punish Boston, Britain shut down Boston Harbor and limited self-government. Instead of isolating Massachusetts, these punitive laws unified all thirteen colonies in solidarity.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('intolerable_acts')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. First Continental Congress -->
+                <div class="timeline-event right">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/Flickr%20-%20USCapitol%20-%20The%20First%20Continental%20Congress,%201774.jpg" alt="First Continental Congress">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1774</span>
+                            <h4>First Continental Congress</h4>
+                            <p>Delegates from 12 colonies met in Philadelphia to coordinate protests and boycotts. They sought a peaceful political resolution while firmly standing up for colonial rights.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('continental_congress')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Lexington & Concord -->
+                <div class="timeline-event left">
+                    <div class="timeline-box">
+                        <div class="timeline-img">
+                            <img src="https://en.wikipedia.org/wiki/Special:FilePath/Battle%20of%20Lexington.jpeg" alt="Battles of Lexington and Concord">
+                        </div>
+                        <div class="timeline-content">
+                            <span class="timeline-year">1775</span>
+                            <h4>Battles of Lexington & Concord</h4>
+                            <p>British troops marched to seize colonial weapons stores. Armed colonial militia met them at Lexington, where <em>"the shot heard 'round the world"</em> was fired, initiating the Revolutionary War.</p>
+                            <button class="btn-read-more timeline-read-more" onclick="openDetail('lexington')">
+                                Read More <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>English Palooza Historical Portfolio &copy; 2026 | Comprehensive Interactive Presentation</p>
+            <p style="margin-top: 8px; color: var(--accent-gold); font-weight: 600;">Made by: Berkarar Emirates</p>
+        </footer>
+    </div>
+
+
+    <!-- DETAILED PROFILE VIEW -->
+    <div id="detail-view" class="view">
+        <div class="detail-page-container">
+            
+            <div class="top-navigation">
+                <button class="btn-go-back" onclick="goBackHome()">
+                    <i class="fa-solid fa-arrow-left"></i> Go Back
+                </button>
+            </div>
+
+            <div id="detail-card-content" class="detail-card">
+                <!-- Injected dynamically via JavaScript -->
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        const peopleData = {
+            washington: {
+                name: "George Washington (1732–1799)",
+                role: "Military Leader & 1st President",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Gilbert%20Stuart%20Williamstown%20Portrait%20of%20George%20Washington.jpg",
+                quote: '"To be prepared for war is one of the most effective means of preserving peace."',
+                bullets: [
+                    "Served as Commander-in-Chief of the Continental Army during the Revolutionary War.",
+                    "Held together an underfunded military force through perseverance, resilience, and strategic retreats.",
+                    "Achieved crucial turning points at battles like Trenton and the final victory at Yorktown.",
+                    "Presided over the Constitutional Convention in 1787, instilling national confidence in the new executive branch.",
+                    "Voluntarily surrendered military authority after the war and established the 2-term presidential precedent."
+                ],
+                keyMessage: "George Washington demonstrated that true executive leadership is defined by moral character, restraint, and devotion to public duty."
+            },
+            hamilton: {
+                name: "Alexander Hamilton",
+                role: "Financial Thinker & Political Leader",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Alexander%20Hamilton%20portrait%20by%20John%20Trumbull%201806.jpg",
+                quote: '"A nation which can prefer disgrace to danger is prepared for a master, and deserves one."',
+                bullets: [
+                    "After independence, the new United States had many problems, especially money problems.",
+                    "Hamilton believed the country needed a strong financial system.",
+                    "He helped create plans for government finances and economic development.",
+                    "Strengthened the federal government's finances by creating a plan to manage national and state debts.",
+                    "Played a vital role in establishing the financial foundation of the new country."
+                ],
+                keyMessage: "A country needs more than independence. It also needs financial systems and economic structures to survive."
+            },
+            john_adams: {
+                name: "John Adams",
+                role: "Advocate for Independence & Statesman",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Gilbert%20Stuart,%20John%20Adams,%20c.%201800-1815,%20NGA%2042933.jpg",
+                quote: '"Adams helped create the idea of independence by defending it through debate and leadership."',
+                bullets: [
+                    "Strongly believed that the American colonies should become independent from Britain.",
+                    "One of the key people who argued that independence was necessary.",
+                    "Known for debating and defending revolutionary ideas.",
+                    "Served as the Second President of the United States.",
+                    "Served as the first Vice President under President George Washington.",
+                    "Helped draft the Declaration of Independence."
+                ],
+                keyMessage: "Before countries change, people must convince others that change is needed. Adams used words and arguments to support independence."
+            },
+            james_madison: {
+                name: "James Madison",
+                role: "Constitutional Thinker • Father of the Constitution",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/James%20Madison.jpg",
+                quote: '"Madison helped design the rules for how the country would be governed."',
+                bullets: [
+                    "After independence, Americans needed to decide: 'How should our government work?'",
+                    "James Madison studied political systems and helped design the U.S. Constitution.",
+                    "Believed that government needed rules and balance.",
+                    "Drafted the Bill of Rights (the first ten amendments to the Constitution).",
+                    "Widely known and remembered as the 'Father of the Constitution'."
+                ],
+                keyMessage: "The Constitution created the structure of the U.S. government, ensuring the country would be governed by established rules and balance."
+            },
+            franklin: {
+                name: "Benjamin Franklin (1706–1790)",
+                role: "Diplomat, Inventor & Writer",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Benjamin%20Franklin%20by%20Joseph%20Duplessis%201778.jpg",
+                quote: '"We must, indeed, all hang together, or most assuredly we shall all hang separately."',
+                bullets: [
+                    "One of the most famous Americans during the founding period, known as a scientist, inventor, and writer before politics.",
+                    "Traveled to France during the American Revolution and convinced France to support the American fight against Britain.",
+                    "Used communication and negotiation skills to build essential international support.",
+                    "Experimented with electricity and invented useful objects like bifocal glasses.",
+                    "Helped establish America's first public lending library, a volunteer fire department, the University of Pennsylvania, and a public hospital."
+                ],
+                keyMessage: "Benjamin Franklin proved that diplomacy, intellect, and communication can build international support and crucial public institutions."
+            },
+            martha_washington: {
+                name: "Martha Washington",
+                role: "First Lady • Leadership Through Service",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Martha%20washington.jpg",
+                quote: '"Leadership through support, service, and commitment to others."',
+                bullets: [
+                    "A mother, property owner, and public figure during the Revolutionary period and America's first First Lady.",
+                    "Supported soldiers during difficult winter camps and helped provide supplies by mending clothing and raising funds.",
+                    "Boosted the morale of troops and supported the war effort.",
+                    "Managed Mount Vernon while George Washington was away.",
+                    "Showed that leadership does not always require an official position, creating a public role for women during the early United States."
+                ],
+                keyMessage: "Martha Washington represented service, courage, and responsibility to the community, often remembered as 'Lady Washington'."
+            },
+            warren: {
+                name: "Mercy Otis Warren (1728–1814)",
+                role: "Historian & Playwright • Political Writer",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Mercy%20Otis%20Warren.jpg",
+                quote: '"She fought with a pen, not a sword."',
+                bullets: [
+                    "Encouraged to read and learn at a time when few women received an education.",
+                    "Wrote plays, poems, essays, letters, and history to shape public opinion and support the American Revolution.",
+                    "Published political writings anonymously criticizing British rule.",
+                    "Engaged directly with John Adams, Abigail Adams, and Samuel Adams.",
+                    "Published History of the Rise, Progress, and Termination of the American Revolution (1805), one of the earliest histories written by an American woman."
+                ],
+                keyMessage: "Mercy Otis Warren is remembered as one of the most influential female political writers of the American Revolution who opposed slavery and championed liberty."
+            },
+            wheatley: {
+                name: "Phillis Wheatley (c. 1753–1784)",
+                role: "Revolutionary Poet & Literary Pioneer",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Phillis%20Wheatley%20frontispiece.jpg",
+                quote: '"In every human breast, God has implanted a Principle, which we call Love of Freedom."',
+                bullets: [
+                    "Kidnapped at about 7 years old from Africa and brought to Boston in 1761, enslaved by the Wheatley family who taught her to read and write.",
+                    "Quickly learned English, Greek, Latin, the Bible, literature, astronomy, and geography, becoming a talented poet at a young age.",
+                    "Became the first African American and third American woman to publish a book of poetry (*Poems on Various Subjects*, 1773).",
+                    "Had to prove she wrote her poems because many doubted an enslaved Black woman could be the author.",
+                    "Sent a poem to George Washington, who praised her work and invited her to meet him."
+                ],
+                keyMessage: "Phillis Wheatley proved that education and talent can overcome barriers, using poetry as a powerful voice for ideas, hope, and human dignity."
+            },
+            abigail: {
+                name: "Abigail Adams (1744–1818)",
+                role: "Writer & Strategic Advisor",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Abigail%20Adams%20by%20Gilbert%20Stuart.jpg",
+                quote: '"Remember the Ladies, and be more generous and favorable to them than your ancestors."',
+                bullets: [
+                    "Writer, advisor, and influential thinker during the American Revolution and early United States.",
+                    "Wife of John Adams, remembered for her independent intellect and extensive written correspondence.",
+                    "Wrote hundreds of letters offering critical political counsel on the future of the nation.",
+                    "In 1776, famously wrote 'Remember the Ladies', encouraging revolutionary leaders to grant legal rights to women.",
+                    "Demonstrated that individuals can shape history through articulate communication, perspective, and ideas."
+                ],
+                keyMessage: "Abigail Adams proved that a person can shape history not only through political power, but through ideas, advocacy, and words."
+            }
+        };
+
+        const timelineData = {
+            french_war: {
+                name: "The French & Indian War",
+                role: "1754 – 1763 • The Spark Behind the Revolution",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/The%20Death%20of%20General%20Wolfe%20B.West,1770.jpg",
+                quote: '"A war fought to secure the colonies ended up dividing them from the crown that won it."',
+                bullets: [
+                    "Fought between Britain and France (each backed by Native American allies) for control of the Ohio River Valley and territory east of the Mississippi.",
+                    "A young Virginia officer named George Washington fired the first shots of the war in 1754, giving him early military experience he would later rely on.",
+                    "Britain won decisively with the 1763 Treaty of Paris, gaining nearly all French territory in North America.",
+                    "The victory left Britain with a national debt of roughly £130 million, and Parliament decided the colonies should help pay it off since the war had defended them.",
+                    "To keep peace with Native nations and avoid further costly conflict, Britain issued the Proclamation of 1763, banning colonial settlement west of the Appalachian Mountains, angering colonists eager to expand."
+                ],
+                keyMessage: "The French and Indian War planted the seeds of revolution: it gave Britain a debt to repay and a reason to tax, and it gave colonists like Washington the military experience and confidence they would need to fight back."
+            },
+            stamp_act: {
+                name: "The Stamp Act",
+                role: "1765 • The First Direct Tax on the Colonies",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/1765%20BostoniansReadingStampAct.png",
+                quote: '"No taxation without representation."',
+                bullets: [
+                    "Passed by Parliament in March 1765, it required colonists to buy special stamped paper for newspapers, legal documents, playing cards, almanacs, and even dice.",
+                    "It was the first tax Parliament had ever levied directly on the colonies, rather than as a duty on trade, making it feel like a dangerous new precedent.",
+                    "Colonists argued they could not be taxed by a Parliament in which they had no elected representatives, giving rise to the rallying cry 'No Taxation Without Representation.'",
+                    "The Sons of Liberty formed in response, organizing boycotts and intimidating stamp distributors into resigning, making the law nearly impossible to enforce.",
+                    "Nine colonies sent delegates to the Stamp Act Congress in New York, one of the first times colonies acted together, and Parliament repealed the act in 1766."
+                ],
+                keyMessage: "The Stamp Act taught the colonies a powerful lesson: organized, unified resistance could force Parliament to back down, a lesson they would use again and again in the decade to come."
+            },
+            boston_massacre: {
+                name: "The Boston Massacre",
+                role: "March 5, 1770 • Blood in King Street",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Boston%20Massacre%20high-res.jpg",
+                quote: '"On that night the foundation of American independence was laid." — John Adams',
+                bullets: [
+                    "British soldiers stationed in Boston to enforce unpopular taxes were a constant source of friction with residents, who resented the military occupation of their city.",
+                    "On the night of March 5, 1770, a heated confrontation between a crowd of colonists and a small group of British soldiers escalated into gunfire, killing five colonists, including Crispus Attucks, a man of African and Native American descent.",
+                    "Silversmith Paul Revere quickly produced a dramatic engraving of the event, distributed widely to stir outrage and rally support for the Patriot cause, even though it exaggerated what actually happened.",
+                    "In a striking twist, John Adams, later a leading revolutionary, defended the British soldiers in court, believing in every person's right to a fair trial; most were acquitted.",
+                    "The event became a powerful piece of revolutionary propaganda, transforming colonial anger over taxes into a broader belief that British rule threatened colonists' safety and rights."
+                ],
+                keyMessage: "The Boston Massacre showed how a single violent night could be transformed into a symbol, turning simmering tax disputes into a moral case against British occupation."
+            },
+            boston_tea: {
+                name: "The Boston Tea Party",
+                role: "December 16, 1773 • Defiance in the Harbor",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Boston%20Tea%20Party%20w.jpg",
+                quote: '"This is the most magnificent movement of all." — John Adams, on hearing the news',
+                bullets: [
+                    "The Tea Act of 1773 gave the British East India Company a virtual monopoly on tea sales in the colonies, angering colonial merchants and reigniting the taxation debate.",
+                    "On the night of December 16, 1773, members of the Sons of Liberty, some disguised as Mohawk warriors, boarded three ships in Boston Harbor.",
+                    "Over three hours, they dumped 342 chests of tea, worth roughly the equivalent of nearly $1 million today, into the water without harming any crew or cargo other than the tea itself.",
+                    "The disguises were meant to protect participants' identities and to symbolically declare the protesters were 'American' rather than British subjects.",
+                    "Rather than intimidating the colonies, the protest inspired copycat 'tea parties' in other port cities and hardened colonial resolve against British taxation."
+                ],
+                keyMessage: "The Boston Tea Party proved that direct, symbolic action could unite colonists behind a cause, but it also provoked Britain into the harsh crackdown that would push the colonies toward war."
+            },
+            intolerable_acts: {
+                name: "The Intolerable Acts",
+                role: "1774 • Britain's Punishment Backfires",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/The%20able%20doctor,%20or,%20America%20swallowing%20the%20bitter%20draught%20LCCN97514782.jpg",
+                quote: '"An act for the better regulating the government of the province of Massachusetts Bay." — Title of one of the Coercive Acts',
+                bullets: [
+                    "In response to the Boston Tea Party, Parliament passed a series of punitive laws in 1774 that colonists called the 'Intolerable Acts' (Britain called them the 'Coercive Acts').",
+                    "The Boston Port Act closed Boston Harbor to all shipping until the colony paid for the destroyed tea, crippling the city's economy.",
+                    "The Massachusetts Government Act stripped the colony of its charter rights, allowing the British-appointed governor to take control of town meetings and local government.",
+                    "The Quartering Act forced colonists to house and provide for British soldiers, deepening resentment of military presence in everyday life.",
+                    "Rather than isolating Massachusetts as intended, the acts convinced the other twelve colonies that no colony's rights were safe, driving them to unite in common cause."
+                ],
+                keyMessage: "The Intolerable Acts were meant to punish and isolate Massachusetts, but instead they convinced colonists across America that unified resistance, not just protest, was necessary."
+            },
+            continental_congress: {
+                name: "The First Continental Congress",
+                role: "September – October 1774 • The Colonies Unite",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Flickr%20-%20USCapitol%20-%20The%20First%20Continental%20Congress,%201774.jpg",
+                quote: '"We must all hang together, or assuredly we shall all hang separately."',
+                bullets: [
+                    "Delegates from twelve of the thirteen colonies (Georgia did not attend) gathered at Carpenters' Hall in Philadelphia from September 5 to October 26, 1774.",
+                    "The Congress was called directly in response to the Intolerable Acts, as colonies recognized the need for a coordinated, unified response to British policy.",
+                    "Delegates adopted the Declaration and Resolves, asserting that colonists possessed the same fundamental rights as any English subject and objecting to taxation without consent.",
+                    "They formed the Continental Association, a colony-wide boycott of British goods designed to pressure Parliament economically rather than through violence.",
+                    "Though still hoping for reconciliation with Britain, the Congress agreed to reconvene in 1775 if their grievances went unaddressed, a meeting that would become the Second Continental Congress overseeing the war itself."
+                ],
+                keyMessage: "The First Continental Congress marked the moment the colonies stopped acting as thirteen separate protestors and started acting as one unified political body, the first real step toward an American nation."
+            },
+            lexington: {
+                name: "Battles of Lexington & Concord",
+                role: "April 19, 1775 • The Shot Heard 'Round the World",
+                image: "https://en.wikipedia.org/wiki/Special:FilePath/Battle%20of%20Lexington.jpeg",
+                quote: '"The shot heard \'round the world." — Ralph Waldo Emerson, describing the first shot fired',
+                bullets: [
+                    "British General Thomas Gage sent roughly 700 troops from Boston on the night of April 18, 1775, to seize colonial weapons and gunpowder stored in Concord.",
+                    "Paul Revere and William Dawes rode ahead through the night to warn colonial militia that 'the regulars are coming out,' allowing minutemen to mobilize in time.",
+                    "At dawn, 77 armed militiamen faced roughly 700 British soldiers on Lexington Green; a single unexplained shot triggered gunfire that left eight colonists dead.",
+                    "At Concord's North Bridge later that morning, colonial militia successfully repelled the British, forcing a long, deadly retreat back to Boston under constant fire.",
+                    "By day's end, 73 British soldiers and 49 colonists were dead, and the American Revolutionary War had formally begun with no turning back for either side."
+                ],
+                keyMessage: "Lexington and Concord turned a decade of protests, taxes, and political arguments into open warfare, the moment the American Revolution stopped being a debate and became a fight."
+            }
+        };
+
+        function openDetail(itemKey) {
+            const data = peopleData[itemKey] || timelineData[itemKey];
+            if (!data) return;
+
+            const contentContainer = document.getElementById('detail-card-content');
+            
+            let bulletsHTML = '';
+            data.bullets.forEach(b => {
+                bulletsHTML += `<li>${b}</li>`;
+            });
+
+            contentContainer.innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-portrait">
+                        <img src="${data.image}" alt="${data.name}">
+                    </div>
+                    <div class="detail-title-area">
+                        <h2>${data.name}</h2>
+                        <div class="role">${data.role}</div>
+                        <div class="detail-quote">${data.quote}</div>
+                    </div>
+                </div>
+
+                <div class="detail-section-title">Biography & Contributions</div>
+                <ul class="detail-bullet-list">
+                    ${bulletsHTML}
+                </ul>
+
+                <div class="key-message" style="margin-top: 30px; padding: 20px; background: rgba(58, 123, 213, 0.08); border-radius: 8px; border: 1px solid rgba(58, 123, 213, 0.3);">
+                    <strong style="font-size: 0.95rem; color: var(--accent-blue); display: block; margin-bottom: 6px;">Key Historical Impact</strong>
+                    <span style="font-size: 1.05rem; color: var(--text-main);">${data.keyMessage}</span>
+                </div>
+            `;
+
+            document.getElementById('home-view').classList.remove('active');
+            document.getElementById('detail-view').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goBackHome() {
+            document.getElementById('detail-view').classList.remove('active');
+            document.getElementById('home-view').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
